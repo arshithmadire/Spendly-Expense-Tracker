@@ -1,55 +1,33 @@
-# Spendly – Personal Expense Tracker
+# Spendly
+### Personal Expense Tracker
 
-A modern personal expense tracker built with Flask, SQLite, HTML, CSS, and JavaScript. Track daily spending, manage transactions, and monitor your expenses through a clean dashboard.
+Spendly is a web-based personal expense management application developed using Python and Flask. It provides a simple interface for recording, organizing, and monitoring daily expenses through an interactive dashboard.
 
-## ✨ Features
+## Overview
 
-- Add, edit, and delete expenses
-- Track expenses by category
-- Dashboard with expense summaries
-- Search and filter transactions
-- SQLite database for persistent storage
-- Responsive, modern user interface
+Spendly helps users maintain a record of their expenses, review transactions, and understand their spending patterns. The application uses SQLite for local data storage and a responsive frontend for managing financial records.
 
-## 🛠️ Tech Stack
+## Features
 
-- **Backend:** Python, Flask
-- **Database:** SQLite
-- **Frontend:** HTML, CSS, JavaScript
+- Expense creation, modification, and deletion
+- Categorization of transactions
+- Dashboard displaying expense summaries
+- Transaction search and filtering
+- Persistent data storage using SQLite
+- Responsive user interface
+- REST API for expense management
 
-## 🚀 Getting Started
+## Technology Stack
 
-### 1. Clone the repository
-```bash
-git clone https://github.com/arshithmadire/Spendly-Expense-Tracker.git
-cd Spendly-Expense-Tracker
-```
+| Component | Technology |
+|---|---|
+| Backend | Python, Flask |
+| Frontend | HTML5, CSS3, JavaScript |
+| Database | SQLite |
+| API | Flask REST endpoints |
+| Version Control | Git, GitHub |
 
-### 2. Create a virtual environment
-```bash
-python -m venv .venv
-```
-
-### 3. Activate it
-
-Windows PowerShell:
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-### 4. Install dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 5. Run the application
-```bash
-python app.py
-```
-
-Open **http://127.0.0.1:5000** in your browser.
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 Spendly-Expense-Tracker/
@@ -62,12 +40,75 @@ Spendly-Expense-Tracker/
     └── script.js
 ```
 
-## 👨‍💻 Developer
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or later
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/arshithmadire/Spendly-Expense-Tracker.git
+cd Spendly-Expense-Tracker
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the Environment
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run the Application
+
+```bash
+python app.py
+```
+
+Open the following address in your browser:
+
+`http://127.0.0.1:5000`
+
+The SQLite database is initialized automatically when the application runs.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/expenses` | Retrieve expenses |
+| POST | `/api/expenses` | Add an expense |
+| PUT | `/api/expenses/<id>` | Update an expense |
+| DELETE | `/api/expenses/<id>` | Delete an expense |
+
+## Future Enhancements
+
+- Monthly and yearly spending analytics
+- Budget planning and tracking
+- Expense reports and CSV export
+- Data visualization and spending trends
+- User authentication and personalized accounts
+
+## Author
 
 **Arshith Madire**
 
-- GitHub: [@arshithmadire](https://github.com/arshithmadire)
+GitHub: [arshithmadire](https://github.com/arshithmadire)
 
----
+## License
 
-*Built with Python and Flask.*
+This project is available for educational and personal use.
