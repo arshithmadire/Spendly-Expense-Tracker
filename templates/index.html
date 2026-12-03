@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spendly — Expense Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-icon">S</span> spendly<span class="brand-dot">.</span></div>
+        <div class="nav-label">WORKSPACE</div>
+        <a class="nav-item active" href="#"><span>▦</span> Overview</a>
+        <a class="nav-item" href="#transactions"><span>↔</span> Transactions</a>
+        <a class="nav-item" href="#analytics"><span>◷</span> Analytics</a>
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <strong>Take control of your money.</strong>
+                <p>Every expense tells a story. Make yours count.</p>
+            </div>
+            <div class="profile">
+                <div class="avatar">AM</div>
+                <div><strong>My Workspace</strong><small>Personal account</small></div>
+                <span class="profile-dots">···</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">YOUR FINANCES, SIMPLIFIED</div>
+                <h1>Good day<span class="heading-period">.</span></h1>
+                <p class="subheading">Here's what's happening with your money.</p>
+            </div>
+            <button class="primary-btn" id="openModal"><span>＋</span> Add expense</button>
+        </header>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top"><span>Total expenses</span><span class="stat-icon purple">↗</span></div>
+                <div class="stat-value" id="totalAmount">₹0.00</div>
+                <div class="stat-note">All recorded spending</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>This month</span><span class="stat-icon green">▤</span></div>
+                <div class="stat-value" id="monthAmount">₹0.00</div>
+                <div class="stat-note">Spending this month</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Transactions</span><span class="stat-icon orange">⇄</span></div>
+                <div class="stat-value" id="transactionCount">0</div>
+                <div class="stat-note">Total recorded entries</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Daily average</span><span class="stat-icon blue">◷</span></div>
+                <div class="stat-value" id="dailyAverage">₹0.00</div>
+                <div class="stat-note">Average this month</div>
+            </article>
+        </section>
+
+        <section class="content-grid" id="analytics">
+            <article class="panel chart-panel">
+                <div class="panel-heading">
+                    <div><h2>Spending overview</h2><p>Your spending by category</p></div>
+                    <span class="live-pill"><span></span> LIVE DATA</span>
+                </div>
+                <div class="chart-area" id="categoryChart">
+                    <div class="empty-chart">Add expenses to see your spending breakdown.</div>
+                </div>
+                <div class="chart-legend" id="chartLegend"></div>
+            </article>
+
+            <article class="panel insight-panel">
+                <div class="panel-heading"><div><h2>Quick insight</h2><p>A snapshot of your spending</p></div><span class="insight-symbol">✦</span></div>
+                <div class="insight-number" id="topCategory">—</div>
+                <div class="insight-caption">Your top spending category</div>
+                <div class="insight-divider"></div>
+                <div class="insight-row"><span>Total entries</span><strong id="insightCount">0</strong></div>
+                <div class="insight-row"><span>Highest expense</span><strong id="highestExpense">₹0</strong></div>
+                <div class="insight-row"><span>Categories used</span><strong id="categoryCount">0</strong></div>
+            </article>
+        </section>
+
+        <section class="panel transactions-panel" id="transactions">
+            <div class="transactions-heading">
+                <div><h2>Recent transactions</h2><p>Keep an eye on where your money goes.</p></div>
+                <div class="table-tools">
+                    <input type="search" id="searchInput" placeholder="⌕  Search expenses...">
+                    <select id="categoryFilter"><option value="">All categories</option><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Health</option><option>Education</option><option>Other</option></select>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>EXPENSE</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th><th>ACTIONS</th></tr></thead>
+                    <tbody id="expenseTable">
+                        <tr><td colspan="5" class="empty-table">Loading transactions...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer"><span id="showingCount">Showing 0 transactions</span><span>All amounts in INR ₹</span></div>
+        </section>
+
+        <footer>Made for mindful spending <span>✦</span> Spendly © 2026</footer>
+    </main>
+</div>
+
+<div class="modal-backdrop" id="expenseModal">
+    <div class="modal">
+        <div class="modal-heading"><div><div class="eyebrow">TRANSACTION DETAILS</div><h2 id="modalTitle">Add an expense</h2></div><button class="close-btn" id="closeModal">×</button></div>
+        <form id="expenseForm">
+            <label>Expense name<input id="title" type="text" placeholder="e.g. Lunch with friends" required maxlength="100"></label>
+            <label>Amount (₹)<input id="amount" type="number" placeholder="0.00" min="0.01" step="0.01" required></label>
+            <div class="form-row">
+                <label>Category<select id="category" required><option value="">Select category</option><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Health</option><option>Education</option><option>Other</option></select></label>
+                <label>Date<input id="expenseDate" type="date" required></label>
+            </div>
+            <div class="form-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn" id="saveButton">Save expense</button></div>
+            <p class="form-message" id="formMessage"></p>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
